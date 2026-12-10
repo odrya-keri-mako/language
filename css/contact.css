@@ -1,0 +1,8 @@
+.clear-icon {
+  inset-inline-end: 35px;
+}
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+}

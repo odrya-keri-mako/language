@@ -1,0 +1,51 @@
+main {
+  isolation: isolate;
+  background-color: var(--bs-body-bg); 
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/image/continents.png"); 
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  opacity: 0.3;
+}
+body[data-bs-theme="light"] main::before {
+  opacity: 0.1;
+}
+*:not(input):not(textarea) {
+		user-select:none !important;
+	outline-style:none !important;
+}
+.text-small-caps {
+	font-variant: small-caps;
+}
+.text-capitalize-first::first-letter {
+  text-transform: uppercase;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.shadow-sm-bottom-end {
+  box-shadow: 0.3rem 0.3rem 0.3rem 0 rgba(0,0,0,0.3);
+}
+.btn-click-effect:not(.disabled):active {
+  animation:btnClickEffect 40ms;
+}
+@keyframes btnClickEffect {
+    0% 	{transform:none;}
+   50% 	{transform:scale(0.9);}
+  100% 	{transform:none;}
+}
+.scale-in {
+  animation: scaleIn .6s ease both;
+}
+@keyframes scaleIn {
+    0% 	{opacity:0;transform: scale(0); }
+   25% 	{opacity:0;transform: scale(0); }
+  100% 	{opacity:1;transform: scale(1); }
+}

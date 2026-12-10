@@ -1,0 +1,46 @@
+<div class="container h-100 scale-in">
+  <div class="row flex-column h-100 justify-content-center align-items-center">
+    <h1 class="w-auto mb-5">
+      <i class="fa-solid fa-circle-info me-1"></i>
+      <span class="d-inline-block text-capitalize-first">
+        {{ lang.data['about_us'] }}
+      </span>
+    </h1>
+    <h4 class="w-auto mb-4">
+      <div class="text-center">Hódmezővásárhelyi SZC Makói</div>
+      <div class="text-center">Návay Lajos Technikum és Kollégium</div>
+    </h4>
+    <table class="table w-auto border-top">
+      <tbody>
+        <tr>
+          <th class="text-end text-capitalize-first pe-2">
+            {{ lang.data['address'] }}:
+          </th>
+          <td>6900 Makó, Posta u. 4-6</td>
+        </tr>
+        <tr>
+          <th class="text-end text-capitalize-first pe-2">
+            {{ lang.data['phone'] }}:
+          </th>
+          <td>+36 62/510-917</td>
+        </tr>
+        <tr>
+          <th class="text-end text-capitalize-first pe-2">
+            {{ lang.data['email'] }}:
+          </th>
+          <td>kerititkarsag@gmail.com</td>
+        </tr>
+        <tr>
+          <th class="text-end text-capitalize-first pe-2">
+            {{ lang.data['contact_person'] }}:
+          </th>
+          <td>
+            <span ng-repeat="k in nameOrder() track by $index">
+              {{ contactName[k + '_name'] }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

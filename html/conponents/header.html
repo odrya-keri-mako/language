@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-md bg-body-tertiary
+            d-">
+  <div class="container-fluid">
+
+    <!-- Title -->
+    <div class="navbar-brand fs-5 fw-bold 
+                text-capitalize-first text-small-caps">
+			{{ lang.data['navbar'] }}
+		</div>
+
+    <!-- Hamburge icon -->
+    <button class="navbar-toggler" 
+						type="button" 
+						data-bs-toggle="collapse" 
+						data-bs-target="#navbarContent" 
+						aria-controls="navbarContent" 
+						aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+		
+    <!-- Navbar colapse -->
+    <div class="collapse navbar-collapse" 
+				 id="navbarContent"
+         cmn-bs-auto-close-navbar>
+
+      <!-- Navbar left -->
+      <ul class="navbar-nav me-auto mb-2 mb-md-0">
+
+        <!-- Home -->
+        <li class="nav-item rounded">
+          <a class="nav-link" 
+             ui-sref-active="active" 
+             ui-sref="home">
+            <i class="fa-solid fa-home me-1"></i>
+            <span class="d-inline-block text-capitalize-first text-small-caps">
+              {{ lang.data['home_page'] }}
+            </span>
+          </a>
+        </li>
+
+        <!-- Contact -->
+				<li class="nav-item rounded">
+          <a class="nav-link" 
+             ui-sref-active="active" 
+             ui-sref="contact">
+            <i class="fa-solid fa-handshake me-1"></i>
+            <span class="d-inline-block text-capitalize-first text-small-caps">
+              {{ lang.data['contact'] }}
+            </span>
+          </a>
+        </li>
+
+        <!-- About us -->
+				<li class="nav-item rounded">
+          <a class="nav-link" 
+             ui-sref-active="active" 
+             ui-sref="about">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            <span class="d-inline-block text-capitalize-first text-small-caps">
+              {{ lang.data['about_us'] }}
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Navbar right -->
+      <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+
+        <!-- Language selection -->
+        <cmn-lang-selection></cmn-lang-selection>
+
+        <!-- Change theme-->
+        <cmn-change-theme callback="methods.closeNavbar()"></cmn-change-theme>
+      </ul>
+    </div>
+  </div>
+</nav>

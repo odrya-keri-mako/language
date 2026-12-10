@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hu",
+    "name": "hungarian",
+    "local_name": "magyar",
+    "img": "hun"
+  },
+  {
+    "id": "en",
+    "name": "english",
+    "local_name": "english",
+    "img": "gbr"
+  },
+  {
+    "id": "de",
+    "name": "german",
+    "local_name": "deutsch",
+    "img": "deu"
+  },
+  {
+    "id": "hr",
+    "name": "croatian",
+    "local_name": "hrvatski",
+    "img": "hrv"
+  },
+  {
+    "id": "sr",
+    "name": "serbian",
+    "local_name": "српски",
+    "img": "srb"
+  },
+  {
+    "id": "zh",
+    "name": "chinese",
+    "local_name": "简体中文",
+    "img": "chn"
+  },
+  {
+    "id": "ar",
+    "name": "arabic",
+    "local_name": "العربية",
+    "img": "sau"
+  }
+]
