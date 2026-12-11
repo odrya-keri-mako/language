@@ -5,13 +5,69 @@
                 border rounded shadow-sm-bottom-end 
                 w-100 col-md-10 col-lg-8 col-xl-11">
 
-      <!-- Title -->
-      <h3 class="mb-1 text-center">
-        <i class="fa-solid fa-handshake me-1"></i>
-        <span class="d-inline-block text-capitalize-first">
-          {{ lang.data['contact'] }}
-        </span>
-      </h3>
+      
+      <div class="d-flex justify-content-evenly align-items-center">
+
+        <!-- Title -->
+        <h3 class="mb-1 text-center">
+          <i class="fa-solid fa-handshake me-1"></i>
+          <span class="d-inline-block text-capitalize-first">
+            {{ lang.data['contact'] }}
+          </span>
+        </h3>
+
+        <!-- Select control mode -->
+        <form name="controlModeForm">
+
+          <!-- Touched -->
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" 
+                    type="radio"
+                    tabindex="-1" 
+                    name="touched" 
+                    id="touched"
+                    ng-model="controlMode" 
+                    value="touched"
+                    required>
+            <label class="form-check-label" 
+                   for="touched">
+              {{ lang.data['touched'] || 'touched' }}
+            </label>
+          </div>
+
+          <!-- Submitted-->
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" 
+                    type="radio"
+                    tabindex="-1"  
+                    name="submitted" 
+                    id="submitted"
+                    ng-model="controlMode"
+                    value="submitted"
+                    required>
+            <label class="form-check-label" 
+                   for="submitted">
+              {{ lang.data['submitted'] || 'submitted'}}
+            </label>
+          </div>
+
+          <!-- Always-->
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" 
+                    type="radio" 
+                    tabindex="-1"
+                    name="always" 
+                    id="always"
+                    ng-model="controlMode"
+                    value="always"
+                    required>
+            <label class="form-check-label" 
+                   for="always">
+              {{ lang.data['always'] || 'always'}}
+            </label>
+          </div>
+        </form>
+      </div>
 
       <!-- Form -->
       <form name="contactForm"

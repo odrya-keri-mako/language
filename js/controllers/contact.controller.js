@@ -13,6 +13,9 @@
     function($rootScope, $scope, $timeout, REGEX, lang, util) {
       console.log('Contact controller...');
 
+      // Set control mode
+      $scope.controlMode = "touched";
+
       // Set local methods
       const methods = {
 
