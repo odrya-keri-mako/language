@@ -5,11 +5,13 @@
                 border rounded shadow-sm-bottom-end 
                 w-100 col-md-10 col-lg-8 col-xl-11">
 
-      
-      <div class="d-flex justify-content-evenly align-items-center">
+      <!-- Title/Select control mode -->
+      <div class="d-block d-sm-flex align-items-sm-center
+                  justify-content-sm-between 
+                  justify-content-xl-evenly ">
 
         <!-- Title -->
-        <h3 class="mb-1 text-center">
+        <h3 class="mb-3">
           <i class="fa-solid fa-handshake me-1"></i>
           <span class="d-inline-block text-capitalize-first">
             {{ lang.data['contact'] }}
@@ -17,54 +19,22 @@
         </h3>
 
         <!-- Select control mode -->
-        <form name="controlModeForm">
-
-          <!-- Touched -->
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" 
-                    type="radio"
-                    tabindex="-1" 
-                    name="touched" 
-                    id="touched"
-                    ng-model="controlMode" 
-                    value="touched"
-                    required>
-            <label class="form-check-label" 
-                   for="touched">
-              {{ lang.data['touched'] || 'touched' }}
+        <form name="controlModeForm"
+              class="mb-3 d-inline-block">
+          <div class="d-flex align-items-center gap-2">
+            <label for="controlMode" 
+                   class="form-label col-form-label-sm mb-0 text-nowrap
+                          text-capitalize-first">
+              {{ lang.data['control_mode'] }}:
             </label>
-          </div>
-
-          <!-- Submitted-->
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" 
-                    type="radio"
-                    tabindex="-1"  
-                    name="submitted" 
-                    id="submitted"
+            <select class="form-select form-select-sm d-inline-block"
+                    id="controlMode"
+                    name="controlMode"
                     ng-model="controlMode"
-                    value="submitted"
-                    required>
-            <label class="form-check-label" 
-                   for="submitted">
-              {{ lang.data['submitted'] || 'submitted'}}
-            </label>
-          </div>
-
-          <!-- Always-->
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" 
-                    type="radio" 
+                    ng-options="k as lang.data[k] for k in controlModes"
                     tabindex="-1"
-                    name="always" 
-                    id="always"
-                    ng-model="controlMode"
-                    value="always"
-                    required>
-            <label class="form-check-label" 
-                   for="always">
-              {{ lang.data['always'] || 'always'}}
-            </label>
+                    ng-change="methods.controlModeChanged()">
+            </select>
           </div>
         </form>
       </div>
@@ -74,7 +44,7 @@
             cmn-form
             cmn-form-autofocus="true"
             cmn-form-focus-delay="650"
-            cmn-form-error-mode="submitted">
+            cmn-form-error-mode="touched">
 
         <div class="row g-xl-2">
 
@@ -139,9 +109,7 @@
                           text-start text-md-end">
                 <i class="fa-solid fa-star fa-2xs text-danger me-1"></i>
                 <i class="fa-solid fa-venus-mars me-1"></i>
-                <span class="d-inline-block text-capitalize-first"
-                      ng-class="{'border-bottom border-danger':
-                                  contactForm.cmn.isFieldInvalid('gender')}">
+                <span class="d-inline-block text-capitalize-first">
                   {{ lang.data['gender'] }}:
                 </span>
               </div>
@@ -489,14 +457,14 @@
             </div>
           </div>
         </div>
-        <hr>
+        <hr class="mb-1">
 
         <!-- Error -->
         <cmn-form-error></cmn-form-error>
 
         <!-- Buttons -->
         <div class="d-flex align-items-center 
-                    justify-content-center">
+                    justify-content-center flex-wrap">
 
           <!-- Send -->
           <button type="button" 
@@ -504,7 +472,8 @@
                          btn-click-effect shadow-sm-bottom-end" 
                   style="min-width:120px;"
                   ng-click="methods.send()"
-                  ng-disabled="contactForm.$invalid">
+                  ng-disabled="contactForm.$invalid &&
+                               contactForm.cmn.getMode() !== 'submitted'">
             <i class="fa-solid fa-paper-plane me-1"></i>
             <span class="d-inline-block text-capitalize-first">
               {{ lang.data['send'] }}
@@ -520,6 +489,18 @@
             <i class="fa-solid fa-circle-xmark me-1"></i>
             <span class="d-inline-block text-capitalize-first">
               {{ lang.data['cancel'] }}
+            </span>
+          </button>
+
+          <!-- Restore -->
+          <button type="button" 
+                  class="btn btn-danger mx-3 mb-2
+                         btn-click-effect shadow-sm-bottom-end"
+                  ng-click="methods.restore()"
+                  style="min-width:120px;">
+            <i class="fa-solid fa-circle-xmark me-1"></i>
+            <span class="d-inline-block text-capitalize-first">
+              {{ lang.data['restore'] }}
             </span>
           </button>
         </div>

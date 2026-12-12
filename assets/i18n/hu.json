@@ -54,6 +54,15 @@
 
   "send": "elküld",
   "cancel": "mégsem",
+  "restore": "visszaállít",
   "send_data": "elküldi az adatokat",
-  "data_sending_success": "adatküldés sikeres"
+  "data_sending_success": "adatküldés sikeres",
+  "data_will_be_lost_are_sure_leave": "Az adatok elvesznek, biztosan el szeretné hagyni az oldalt",
+  "data_will_be_lost_are_sure_restore": "Az adatok elvesznek, biztosan vissza szeretné állítani az eredeti állapotot",
+
+  "control_mode": "hibajelzési mód",
+  "touched": "mező elhagyásakor",
+  "submitted": "elküldéskor",
+  "always": "mindig",
+  "never": "soha"
 }

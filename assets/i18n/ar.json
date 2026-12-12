@@ -33,10 +33,10 @@
   "middle_name_placeholder": "مثال: محمد",
   "last_name_placeholder": "مثال: الحربي",
   "postfix_name_placeholder": "مثال: دكتوراه",
-  "email_placeholder": "مثال: \u2066ahmad@example.com\u2069",
-  "password_placeholder": "مثال: \u2066Aa1234!%\u2069",
+  "email_placeholder": "مثال: ⁦ahmad@example.com⁩",
+  "password_placeholder": "مثال: ⁦Aa1234!%⁩",
   "address_placeholder": "مثال: شارع المثال 66، الرياض 12345",
-  "phone_placeholder": "مثال: \u2066+966501234567\u2069",
+  "phone_placeholder": "مثال: ⁦+966501234567⁩",
   "subject_placeholder": "مثال: استفسار",
   "message_placeholder": "مثال: أود معرفة المزيد عن البرامج الدراسية…",
 
@@ -54,6 +54,15 @@
 
   "send": "إرسال",
   "cancel": "إلغاء",
+  "restore": "إعادة تعيين",
   "send_data": "إرسال البيانات",
-  "data_sending_success": "تم إرسال البيانات بنجاح"
+  "data_sending_success": "تم إرسال البيانات بنجاح",
+  "data_will_be_lost_are_sure_leave": "ستفقد بياناتك. هل أنت متأكد من أنك تريد مغادرة الصفحة",
+  "data_will_be_lost_are_sure_restore": "ستفقد بياناتك. هل أنت متأكد من أنك تريد إعادة النموذج إلى حالته الأصلية",
+
+  "control_mode": "وضع عرض الأخطاء",
+  "touched": "عند مغادرة الحقل",
+  "submitted": "عند الإرسال",
+  "always": "دائمًا",
+  "never": "أبدًا"
 }

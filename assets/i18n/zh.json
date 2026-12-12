@@ -54,6 +54,15 @@
 
   "send": "发送",
   "cancel": "取消",
+  "restore": "重置",
   "send_data": "发送数据",
-  "data_sending_success": "数据发送成功"
+  "data_sending_success": "数据发送成功",
+  "data_will_be_lost_are_sure_leave": "您的数据将丢失，确定要离开此页面吗",
+  "data_will_be_lost_are_sure_restore": "您的数据将丢失，确定要将表单恢复到初始状态吗",
+
+  "control_mode": "错误显示模式",
+  "touched": "离开字段时",
+  "submitted": "提交时",
+  "always": "始终",
+  "never": "从不"
 }

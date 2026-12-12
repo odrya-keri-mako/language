@@ -4,17 +4,15 @@
 
   angular.module('app')
   .controller('contactController', [
+    '$state',
     '$rootScope',
     '$scope',
     '$timeout',
     'REGEX',
     'lang',
     'util',
-    function($rootScope, $scope, $timeout, REGEX, lang, util) {
+    function($state, $rootScope, $scope, $timeout, REGEX, lang, util) {
       console.log('Contact controller...');
-
-      // Set control mode
-      $scope.controlMode = "touched";
 
       // Set local methods
       const methods = {
@@ -39,7 +37,17 @@
         },
 
         // Get form-specific directive API
-        getFormUi: () => $scope.contactForm?.cmn
+        getFormUi: () => $scope.contactForm?.cmn,
+
+        // Set focus to first invalid
+        setFocus: (isReset=false) => {
+          $timeout(() => {
+            const ui = methods.getFormUi();
+            ui?.focus();
+            if (isReset)
+              ui?.resetFormState();
+          });
+        }
       };
 
       // Get language name order rule
@@ -51,46 +59,68 @@
       // Set regular expressions for validation
       $scope.REGEX = REGEX;
 
+      // Set control modes
+      $scope.controlModes = [];
+      $scope.controlMode = null;
+
+      // Initialize control mode selection
+      $scope.$watch(
+        () => methods.getFormUi(),
+        (ui) => {
+          if (!ui) return;
+          $scope.controlModes = ui.getModes();
+          $scope.controlMode = ui.getMode();
+        }
+      );
+
       // Set scope methods
       $scope.methods = {
 
         // Send
         send: () => {
+
+          // Check form validation
+          if (!methods.getFormUi()?.validate()) {
+            methods.setFocus();
+            return;
+          }
+
           let content = util.capitalize($rootScope.lang.data['send_data']);
           if (confirm(`${content}?`)) {
-            content = util.capitalize($rootScope.lang.data["data_sending_success"]) + "!";
-            const keys = Object.keys($scope.model);
-            if (keys.length) {
-              content += ("\n" + "-".repeat(20));
-              Object.keys($scope.model).forEach(k => {
-                content += ("\n" + k + ": " + ($scope.model[k] ?? ''));
-              });
-              content += ("\n" + "-".repeat(20));
-            }
-            alert(content);
-          } else  $timeout(() => methods.getFormUi()?.focus());
+            content = util.capitalize($rootScope.lang.data["data_sending_success"]);
+            console.log($scope.model);
+            alert(`${content}!`);
+          } else methods.setFocus();
         },
 
         // Cancel
         cancel: () => {
+          let content = $rootScope.lang.data['data_will_be_lost_are_sure_leave'];
+          if (confirm(`${content}?`))
+                $state.go('home');
+          else  methods.setFocus();
+        },
+
+        // Restore
+        restore: () => {
 
           // Get form controller
           const form = $scope.contactForm;
           if (!form) return;
 
-          // Cancel pending changes
-          form.$rollbackViewValue();
+          let content = $rootScope.lang.data['data_will_be_lost_are_sure_restore'];
+          if (confirm(`${content}?`)) {
 
-          // Reset model
-          $scope.model = { ...methods.defaults() };
-          $scope.showPassword = false;
+                  // Cancel pending changes
+                  form.$rollbackViewValue();
 
-          // Reset form state and set focus
-          $timeout(() => {
-            const ui = methods.getFormUi();
-            ui?.focus();
-            ui?.resetFormState();
-          });
+                  // Reset model
+                  $scope.model = { ...methods.defaults() };
+                  $scope.showPassword = false;
+
+                  // Reset form state and set focus
+                  methods.setFocus(true);
+          } else  methods.setFocus();
         },
 
         // Clear input
@@ -108,6 +138,12 @@
             ui?.focusField(key, false);
             ui?.resetFieldState(key);
           });
+        },
+
+        // Control mode changed
+        controlModeChanged: () => {
+          methods.getFormUi()?.setMode($scope.controlMode);
+          methods.setFocus();
         }
       };
     }

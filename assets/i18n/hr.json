@@ -54,6 +54,15 @@
 
   "send": "pošalji",
   "cancel": "odustani",
+  "restore": "vrati na početno stanje",
   "send_data": "pošalji podatke",
-  "data_sending_success": "podaci su uspješno poslani"
+  "data_sending_success": "podaci su uspješno poslani",
+  "data_will_be_lost_are_sure_leave": "Vaši će se podaci izgubiti. Jeste li sigurni da želite napustiti stranicu",
+  "data_will_be_lost_are_sure_restore": "Vaši će se podaci izgubiti. Jeste li sigurni da želite vratiti obrazac u početno stanje",
+
+  "control_mode": "način prikaza pogrešaka",
+  "touched": "pri napuštanju polja",
+  "submitted": "pri slanju",
+  "always": "uvijek",
+  "never": "nikada"
 }

@@ -54,6 +54,15 @@
 
   "send": "send",
   "cancel": "cancel",
+  "restore": "restore",
   "send_data": "send the data",
-  "data_sending_success": "data sending successful"
+  "data_sending_success": "data sending successful",
+  "data_will_be_lost_are_sure_leave": "Your data will be lost. Are you sure you want to leave the page",
+  "data_will_be_lost_are_sure_restore": "Your data will be lost. Are you sure you want to restore the form to its initial state",
+
+  "control_mode": "error display mode",
+  "touched": "on blur",
+  "submitted": "on submit",
+  "always": "always",
+  "never": "never"
 }

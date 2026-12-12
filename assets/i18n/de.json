@@ -54,6 +54,15 @@
 
   "send": "Senden",
   "cancel": "Abbrechen",
+  "restore": "Zurücksetzen",
   "send_data": "Daten senden",
-  "data_sending_success": "Daten erfolgreich gesendet"
+  "data_sending_success": "Daten erfolgreich gesendet",
+  "data_will_be_lost_are_sure_leave": "Ihre Daten gehen verloren. Möchten Sie die Seite wirklich verlassen",
+  "data_will_be_lost_are_sure_restore": "Ihre Daten gehen verloren. Möchten Sie das Formular wirklich auf den Ausgangszustand zurücksetzen",
+
+  "control_mode": "Fehleranzeigemodus",
+  "touched": "Beim Verlassen des Feldes",
+  "submitted": "Beim Absenden",
+  "always": "Immer",
+  "never": "Nie"
 }
