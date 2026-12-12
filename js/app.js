@@ -46,11 +46,11 @@
             controller: 'rootController'
           },
           'header@root': {
-            templateUrl: './html/conponents/header.html',
+            templateUrl: './html/components/header.html',
             controller: 'headerController'
           },
           'footer@root': {
-            templateUrl: './html/conponents/footer.html',
+            templateUrl: './html/components/footer.html',
             controller: 'footerController'
           }
         }

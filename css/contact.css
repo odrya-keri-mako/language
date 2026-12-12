@@ -6,3 +6,13 @@ html[dir="rtl"] input[type="tel"] {
   direction: ltr;
   text-align: right;
 }
+.date-field {
+  width: 100%;
+  max-width: 200px;
+  min-width: 0;
+}
+.date-field .clear-icon {
+  inset-inline-end: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}

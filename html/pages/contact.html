@@ -176,24 +176,23 @@
               </label>
               <div class="col-12 col-md-7">
                 <div class="d-flex align-items-center position-relative">
-                  <input type="date" 
-                         class="form-control pe-5"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('born')}"
-                         style="max-width:200px;" 
-                         id="born" 
-                         name="born" 
-                         ng-attr-placeholder="{{ lang.data['born'] }}" 
-                         ng-model="model.born"
-                         autocomplete="off" 
-                         spellcheck="false" 
-                         required
-                         data-lang-error-key="born_invalid">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     style="inset-inline-start:175px;"
-                     ng-show="contactForm.born.$viewValue"
-                     ng-click="methods.clearInput('born')"></i>
+                  <div class="date-field position-relative">
+                    <input type="date" 
+                           class="form-control pe-5"
+                           ng-class="{'border-danger':
+                                       contactForm.cmn.isFieldInvalid('born')}"
+                           id="born" 
+                           name="born" 
+                           ng-model="model.born"
+                           autocomplete="off" 
+                           spellcheck="false" 
+                           required
+                           data-lang-error-key="born_invalid">
+                    <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
+                              position-absolute cursor-pointer"
+                       ng-show="contactForm.born.$viewValue"
+                       ng-click="methods.clearInput('born')"></i>
+                  </div>
                   <i class="fa-solid fa-check text-success ms-2"
                      ng-class="{'invisible': contactForm.born.$invalid}"></i>
                 </div>
@@ -472,8 +471,9 @@
                          btn-click-effect shadow-sm-bottom-end" 
                   style="min-width:120px;"
                   ng-click="methods.send()"
-                  ng-disabled="contactForm.$invalid &&
-                               contactForm.cmn.getMode() !== 'submitted'">
+                  ng-disabled="contactForm.$pending ||
+                               (contactForm.$invalid &&
+                                contactForm.cmn.getMode() !== 'submitted')">
             <i class="fa-solid fa-paper-plane me-1"></i>
             <span class="d-inline-block text-capitalize-first">
               {{ lang.data['send'] }}
