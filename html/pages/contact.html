@@ -80,8 +80,6 @@
                 <div class="d-flex align-items-center">
                   <input type="text" 
                          class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid(k+'_name')}"
                          id="{{k}}_name" 
                          name="{{k}}_name" 
                          ng-attr-placeholder="{{ lang.data[k+'_name_placeholder'] }}" 
@@ -91,6 +89,7 @@
                          autocomplete="off" 
                          spellcheck="false" 
                          ng-required="k === 'first' || k === 'last'"
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid="{{k === 'first' || k === 'last' ? 
                                                       '' : 'true'}}">
@@ -111,7 +110,7 @@
                 </span>
               </div>
 
-              <!-- Checkboxes -->
+              <!-- Radio buttons -->
               <div class="d-flex align-items-center
                           col-12 col-md-7">
 
@@ -124,8 +123,7 @@
                          ng-model="model.gender" 
                          value="F"
                          required
-                         ng-class="{'border-danger': 
-                                     contactForm.cmn.isFieldInvalid('gender')}">
+                         cmn-form-show-input-invalid>
                   <label class="form-check-label" 
                          for="female">
                     {{ lang.data['female'] }}
@@ -141,23 +139,16 @@
                          ng-model="model.gender" 
                          value="M"
                          required
-                         ng-class="{'border-danger': 
-                                     contactForm.cmn.isFieldInvalid('gender')}">
+                         cmn-form-show-input-invalid>
                   <label class="form-check-label" 
                          for="male">
                     {{ lang.data['male'] }}
                   </label>
                 </div>
 
-                <!-- Clear and check icon -->
-                <div class="d-flex align-items-center position-relative">
-                  <i class="fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     style="top:10px"
-                     ng-show="contactForm.gender.$viewValue"
-                     ng-click="methods.clearGender()"></i>
-                  <i class="fa-solid fa-check text-success ms-5"
-                     ng-class="{'invisible': contactForm.gender.$invalid}"></i>
+                <!-- Radio group icons (clear and check icon) -->
+                <div class="d-flex align-items-center"
+                     cmn-form-radio-icons="gender">
                 </div>
               </div>
             </div>
@@ -177,8 +168,6 @@
                 <div class="date-field d-flex align-items-center">
                   <input type="date" 
                          class="form-control pe-5"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('born')}"
                          id="born" 
                          name="born" 
                          ng-model="model.born"
@@ -186,6 +175,7 @@
                          autocomplete="off" 
                          spellcheck="false" 
                          required
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon="20"
                          cmn-form-show-input-valid>
                 </div>
@@ -212,8 +202,6 @@
                 <div class="d-flex align-items-center">
                   <input type="email" 
                          class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('email')}" 
                          id="email" 
                          name="email" 
                          ng-attr-placeholder="{{ lang.data['email_placeholder'] }}" 
@@ -224,6 +212,7 @@
                          autocomplete="off" 
                          spellcheck="false" 
                          required
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid>
                 </div>
@@ -255,8 +244,6 @@
                 <div class="d-flex align-items-center">
                   <input type="{{showPassword ? 'text' : 'password'}}" 
                          class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('password')}" 
                          id="password" 
                          name="password" 
                          ng-attr-placeholder="{{ lang.data['password_placeholder'] }}" 
@@ -269,6 +256,7 @@
                          autocomplete="new-password" 
                          spellcheck="false"
                          required
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid>
                 </div>
@@ -308,14 +296,13 @@
                 <div class="d-flex align-items-center">
                   <input type="text" 
                          class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('address')}" 
                          id="address" 
                          name="address" 
                          ng-attr-placeholder="{{ lang.data['address_placeholder'] }}" 
                          ng-model="model.address" 
                          autocomplete="off" 
                          spellcheck="false"
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid="true">
                 </div>
@@ -346,8 +333,6 @@
                 <div class="d-flex align-items-center">
                   <input type="tel" 
                          class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('phone')}" 
                          id="phone" 
                          name="phone" 
                          ng-attr-placeholder="{{ lang.data['phone_placeholder'] }}"
@@ -356,6 +341,7 @@
                          data-lang-error-key="phone_invalid" 
                          autocomplete="off" 
                          spellcheck="false"
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid="true">
                 </div>
@@ -376,9 +362,7 @@
               <div class="col-12 col-md-7">
                 <div class="d-flex align-items-center">
                   <input type="text" 
-                         class="form-control pe-4"
-                         ng-class="{'border-danger':
-                                     contactForm.cmn.isFieldInvalid('subject')}"  
+                         class="form-control pe-4" 
                          id="subject" 
                          name="subject" 
                          ng-attr-placeholder="{{ lang.data['subject_placeholder'] }}" 
@@ -387,6 +371,7 @@
                          autocomplete="off" 
                          spellcheck="false" 
                          required
+                         cmn-form-show-input-invalid
                          cmn-form-clear-icon
 											   cmn-form-show-input-valid>
                 </div>
@@ -406,9 +391,7 @@
               </label>
               <div class="col-12 col-md-7">
                 <div class="textarea-field d-flex align-items-start">
-                  <textarea class="form-control pe-4"
-                            ng-class="{'border-danger':
-                                        contactForm.cmn.isFieldInvalid('message')}"  
+                  <textarea class="form-control pe-4" 
                             id="message" 
                             name="message" 
                             ng-attr-placeholder="{{ lang.data['message_placeholder'] }}" 
@@ -418,6 +401,7 @@
                             autocomplete="off" 
                             spellcheck="false" 
                             required
+                            cmn-form-show-input-invalid
                             cmn-form-clear-icon
 											      cmn-form-show-input-valid></textarea>
                 </div>

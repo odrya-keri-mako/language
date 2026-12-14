@@ -125,23 +125,6 @@
           } else  methods.setFocus();
         },
 
-        // Clear gender
-        clearGender: () => {
-
-          // Get form API
-          const ui = methods.getFormUi();
-          if (!ui) return;
-
-          // Clear model
-          $scope.model.gender = null;
-
-          // Set focus and reset radio group state
-          $timeout(() => {
-            ui.focusField('gender', false);
-            ui.resetFieldState('gender');
-          });
-        },
-
         // Control mode changed
         controlModeChanged: () => {
           methods.getFormUi()?.setMode($scope.controlMode);
