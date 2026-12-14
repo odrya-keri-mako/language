@@ -11,34 +11,3 @@ nav a.nav-link.active {
 nav a.nav-link.active span {
   text-decoration: underline;
 }
-.dropdown.dropdown-animation .dropdown-toggle::after {
-  vertical-align: middle;
-  transition: transform .3s ease;
-}
-.dropdown.dropdown-animation .dropdown-toggle.show::after {
-  transform: rotate(180deg);
-}
-.dropdown.dropdown-animation .dropdown-menu {
-  interpolate-size: allow-keywords;
-  display: block;
-  overflow: hidden;
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-  margin-top: -8px !important;
-  transition: 
-    height .3s ease,
-    opacity .3s ease, 
-    margin-top .3s ease, 
-    visibility .3s;
-}
-.dropdown.dropdown-animation .dropdown-menu-end {
-  inset-inline-end: 0 !important;
-  inset-inline-start: auto !important;
-}
-.dropdown.dropdown-animation .dropdown-menu.show {
-  opacity: 1;
-  height: auto;
-  visibility: visible;
-  margin-top: 0.125rem !important;
-}
