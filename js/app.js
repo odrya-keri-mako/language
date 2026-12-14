@@ -15,9 +15,7 @@
     'ui.router',
     'ui.router.state.events',
     'angularCSS',
-    'app.services',
-    'app.directives',
-    'app.constants',
+    'app.common',
     'oc.lazyLoad'
   ])
 
