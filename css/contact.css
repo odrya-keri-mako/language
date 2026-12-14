@@ -1,6 +1,3 @@
-.clear-icon {
-  inset-inline-end: 35px;
-}
 html[dir="rtl"] input[type="email"],
 html[dir="rtl"] input[type="tel"] {
   direction: ltr;
@@ -11,8 +8,13 @@ html[dir="rtl"] input[type="tel"] {
   max-width: 200px;
   min-width: 0;
 }
-.date-field .clear-icon {
-  inset-inline-end: 20px;
+.date-field .cmn-form-clear-icon {
   top: 50%;
   transform: translateY(-50%);
+}
+.textarea-field .cmn-form-clear-icon {
+  top: 18px;
+}
+.textarea-field .cmn-form-show-input-valid {
+  top: 8px;
 }

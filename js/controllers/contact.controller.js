@@ -88,7 +88,9 @@
           let content = util.capitalize($rootScope.lang.data['send_data']);
           if (confirm(`${content}?`)) {
             content = util.capitalize($rootScope.lang.data["data_sending_success"]);
-            console.log($scope.model);
+            const data  = {... $scope.model};
+            data.born   = util.dateToStr(data.born);
+            console.log(data);
             alert(`${content}!`);
           } else methods.setFocus();
         },
@@ -123,20 +125,20 @@
           } else  methods.setFocus();
         },
 
-        // Clear input
-        clearInput: (key) => {
+        // Clear gender
+        clearGender: () => {
 
-          // Check form API
-          if (!methods.getFormUi()) return;
+          // Get form API
+          const ui = methods.getFormUi();
+          if (!ui) return;
 
           // Clear model
-          $scope.model[key] = null;
+          $scope.model.gender = null;
 
-          // Set focus and reset input state
+          // Set focus and reset radio group state
           $timeout(() => {
-            const ui = methods.getFormUi();
-            ui?.focusField(key, false);
-            ui?.resetFieldState(key);
+            ui.focusField('gender', false);
+            ui.resetFieldState('gender');
           });
         },
 

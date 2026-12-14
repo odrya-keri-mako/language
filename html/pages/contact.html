@@ -75,8 +75,9 @@
                   {{ lang.data[k+'_name'] }}
                 </span>:
               </label>
+              
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="text" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -84,19 +85,15 @@
                          id="{{k}}_name" 
                          name="{{k}}_name" 
                          ng-attr-placeholder="{{ lang.data[k+'_name_placeholder'] }}" 
-                         ng-model="model[k+'_name']" 
+                         ng-model="model[k+'_name']"
+                         ng-attr-data-lang-error-key="{{k === 'first' || k === 'last' ? 
+                                                        'field_required' : ''}}" 
                          autocomplete="off" 
                          spellcheck="false" 
                          ng-required="k === 'first' || k === 'last'"
-                         ng-attr-data-lang-error-key="{{k === 'first' || k === 'last' ? 
-                                                      'field_required' : ''}}">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm[k+'_name'].$viewValue"
-                     ng-click="methods.clearInput(k+'_name')"></i>
-                  <i class="fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': (k !== 'first' && k !== 'last') || 
-                                 contactForm[k+'_name'].$invalid}"></i>
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid="{{k === 'first' || k === 'last' ? 
+                                                      '' : 'true'}}">
                 </div>
               </div>
             </div>
@@ -127,7 +124,8 @@
                          ng-model="model.gender" 
                          value="F"
                          required
-                         ng-class="{'border-danger': contactForm.cmn.isFieldInvalid('gender')}">
+                         ng-class="{'border-danger': 
+                                     contactForm.cmn.isFieldInvalid('gender')}">
                   <label class="form-check-label" 
                          for="female">
                     {{ lang.data['female'] }}
@@ -143,7 +141,8 @@
                          ng-model="model.gender" 
                          value="M"
                          required
-                         ng-class="{'border-danger': contactForm.cmn.isFieldInvalid('gender')}">
+                         ng-class="{'border-danger': 
+                                     contactForm.cmn.isFieldInvalid('gender')}">
                   <label class="form-check-label" 
                          for="male">
                     {{ lang.data['male'] }}
@@ -152,11 +151,11 @@
 
                 <!-- Clear and check icon -->
                 <div class="d-flex align-items-center position-relative">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
+                  <i class="fa-solid fa-x fa-2xs text-primary 
                             position-absolute cursor-pointer"
                      style="top:10px"
                      ng-show="contactForm.gender.$viewValue"
-                     ng-click="methods.clearInput('gender')"></i>
+                     ng-click="methods.clearGender()"></i>
                   <i class="fa-solid fa-check text-success ms-5"
                      ng-class="{'invisible': contactForm.gender.$invalid}"></i>
                 </div>
@@ -175,26 +174,20 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
-                  <div class="date-field position-relative">
-                    <input type="date" 
-                           class="form-control pe-5"
-                           ng-class="{'border-danger':
-                                       contactForm.cmn.isFieldInvalid('born')}"
-                           id="born" 
-                           name="born" 
-                           ng-model="model.born"
-                           autocomplete="off" 
-                           spellcheck="false" 
-                           required
-                           data-lang-error-key="born_invalid">
-                    <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                              position-absolute cursor-pointer"
-                       ng-show="contactForm.born.$viewValue"
-                       ng-click="methods.clearInput('born')"></i>
-                  </div>
-                  <i class="fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': contactForm.born.$invalid}"></i>
+                <div class="date-field d-flex align-items-center">
+                  <input type="date" 
+                         class="form-control pe-5"
+                         ng-class="{'border-danger':
+                                     contactForm.cmn.isFieldInvalid('born')}"
+                         id="born" 
+                         name="born" 
+                         ng-model="model.born"
+                         data-lang-error-key="born_invalid"
+                         autocomplete="off" 
+                         spellcheck="false" 
+                         required
+                         cmn-form-clear-icon="20"
+                         cmn-form-show-input-valid>
                 </div>
               </div>
             </div>
@@ -216,7 +209,7 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="email" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -230,13 +223,9 @@
                          maxlength="253" 
                          autocomplete="off" 
                          spellcheck="false" 
-                         required>
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm.email.$viewValue"
-                     ng-click="methods.clearInput('email')"></i>
-                  <i class="fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': contactForm.email.$invalid}"></i>
+                         required
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid>
                 </div>
               </div>
             </div>
@@ -263,7 +252,7 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="{{showPassword ? 'text' : 'password'}}" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -273,19 +262,15 @@
                          ng-attr-placeholder="{{ lang.data['password_placeholder'] }}" 
                          ng-model="model.password"
                          ng-pattern="REGEX.password"
+                         data-lang-error-key="password_invalid"
                          minlength="8"
                          maxlength="50"
                          ng-trim="false"
                          autocomplete="new-password" 
                          spellcheck="false"
                          required
-                         data-lang-error-key="password_invalid">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm.password.$viewValue"
-                     ng-click="methods.clearInput('password')"></i>
-                  <i class="fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': contactForm.password.$invalid}"></i>
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid>
                 </div>
               </div>
             </div>
@@ -320,7 +305,7 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="text" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -330,12 +315,9 @@
                          ng-attr-placeholder="{{ lang.data['address_placeholder'] }}" 
                          ng-model="model.address" 
                          autocomplete="off" 
-                         spellcheck="false">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm.address.$viewValue"
-                     ng-click="methods.clearInput('address')"></i>
-                  <i class="fa-solid fa-check text-success ms-2 invisible"></i>
+                         spellcheck="false"
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid="true">
                 </div>
               </div>
             </div>
@@ -361,7 +343,7 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="tel" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -370,15 +352,12 @@
                          name="phone" 
                          ng-attr-placeholder="{{ lang.data['phone_placeholder'] }}"
                          ng-model="model.phone"
-                         ng-pattern="REGEX.phone" 
+                         ng-pattern="REGEX.phone"
+                         data-lang-error-key="phone_invalid" 
                          autocomplete="off" 
                          spellcheck="false"
-                         data-lang-error-key="phone_invalid">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm.phone.$viewValue"
-                     ng-click="methods.clearInput('phone')"></i>
-                  <i class="fa-solid fa-check text-success ms-2 invisible"></i>
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid="true">
                 </div>
               </div>
             </div>
@@ -395,7 +374,7 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center position-relative">
+                <div class="d-flex align-items-center">
                   <input type="text" 
                          class="form-control pe-4"
                          ng-class="{'border-danger':
@@ -403,17 +382,13 @@
                          id="subject" 
                          name="subject" 
                          ng-attr-placeholder="{{ lang.data['subject_placeholder'] }}" 
-                         ng-model="model.subject" 
+                         ng-model="model.subject"
+                         data-lang-error-key="field_required" 
                          autocomplete="off" 
                          spellcheck="false" 
                          required
-                         data-lang-error-key="field_required">
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     ng-show="contactForm.subject.$viewValue"
-                     ng-click="methods.clearInput('subject')"></i>
-                  <i class="fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': contactForm.subject.$invalid}"></i>
+                         cmn-form-clear-icon
+											   cmn-form-show-input-valid>
                 </div>
               </div>
             </div>
@@ -430,27 +405,21 @@
                 </span>:
               </label>
               <div class="col-12 col-md-7">
-                <div class="d-flex align-items-start position-relative">
+                <div class="textarea-field d-flex align-items-start">
                   <textarea class="form-control pe-4"
                             ng-class="{'border-danger':
                                         contactForm.cmn.isFieldInvalid('message')}"  
                             id="message" 
                             name="message" 
                             ng-attr-placeholder="{{ lang.data['message_placeholder'] }}" 
-                            ng-model="model.message" 
+                            ng-model="model.message"
+                            data-lang-error-key="field_required"
+                            rows="3" 
                             autocomplete="off" 
                             spellcheck="false" 
                             required
-                            rows="3"
-                            data-lang-error-key="field_required"></textarea>
-                  <i class="clear-icon fa-solid fa-x fa-2xs text-primary 
-                            position-absolute cursor-pointer"
-                     style="top:18px"
-                     ng-show="contactForm.message.$viewValue"
-                     ng-click="methods.clearInput('message')"></i>
-                  <i class="position-relative fa-solid fa-check text-success ms-2"
-                     ng-class="{'invisible': contactForm.message.$invalid}"
-                     style="top:8px"></i>
+                            cmn-form-clear-icon
+											      cmn-form-show-input-valid></textarea>
                 </div>
               </div>
             </div>

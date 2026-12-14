@@ -27,9 +27,6 @@ body[data-bs-theme="light"] main::before {
 .text-capitalize-first::first-letter {
   text-transform: uppercase;
 }
-.cursor-pointer {
-  cursor: pointer;
-}
 .shadow-sm-bottom-end {
   box-shadow: 0.3rem 0.3rem 0.3rem 0 rgba(0,0,0,0.3);
 }
