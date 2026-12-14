@@ -19,8 +19,8 @@ An educational AngularJS and Bootstrap project demonstrating multilingual web ap
 ## Getting started
 
 Place all three libraries in the document root of your web server, or in one of its subdirectories, then start the server and open it.  
-[localhost/language/](http://localhost/language/)  
-[localhost/<...>/language/](http://localhost/<...>/language/)
+[http://localhost/language/](http://localhost/language/)  
+[http://localhost/<...>/language/](http://localhost/<...>/language/)
 
 ## Project structure
 
