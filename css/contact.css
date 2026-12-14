@@ -1,8 +1,3 @@
-html[dir="rtl"] input[type="email"],
-html[dir="rtl"] input[type="tel"] {
-  direction: ltr;
-  text-align: right;
-}
 .date-field {
   width: 100%;
   max-width: 200px;

@@ -17,10 +17,6 @@ main::before {
 body[data-bs-theme="light"] main::before {
   opacity: 0.1;
 }
-*:not(input):not(textarea) {
-		user-select:none !important;
-	outline-style:none !important;
-}
 .text-small-caps {
 	font-variant: small-caps;
 }
