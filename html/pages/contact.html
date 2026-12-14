@@ -41,6 +41,8 @@
 
       <!-- Form -->
       <form name="contactForm"
+            ng-submit="methods.send()"
+            novalidate
             cmn-form
             cmn-form-autofocus="true"
             cmn-form-focus-delay="650"
@@ -419,14 +421,11 @@
                     justify-content-center flex-wrap">
 
           <!-- Send -->
-          <button type="button" 
+          <button type="submit" 
                   class="btn btn-primary mx-3 mb-2
                          btn-click-effect shadow-sm-bottom-end" 
                   style="min-width:120px;"
-                  ng-click="methods.send()"
-                  ng-disabled="contactForm.$pending ||
-                               (contactForm.$invalid &&
-                                contactForm.cmn.getMode() !== 'submitted')">
+                  ng-disabled="contactForm.cmn.isSubmitDisabled()">
             <i class="fa-solid fa-paper-plane me-1"></i>
             <span class="d-inline-block text-capitalize-first">
               {{ lang.data['send'] }}
